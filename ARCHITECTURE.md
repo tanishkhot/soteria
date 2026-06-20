@@ -2,10 +2,10 @@
 
 Soteria is a security and legal audit for vibe-coded apps that runs inside Claude
 Code. You `npm install -g soteria`, which drops a skill and a few slash commands
-into your Claude config. Then in any repo you open a Claude session and run
-`/soteria-audit`, `/soteria-security`, `/soteria-legal`, or `/soteria-secrets`.
-Claude does the work in your session: it reads the code, finds the issues, and
-opens fixes on a local branch.
+into your Claude config. Then in any repo you open a Claude session and run `/soteria` for the full audit
+(security, secrets, and legal at once), or `/soteria-security`, `/soteria-legal`,
+`/soteria-secrets` for one area. Claude does the work in your session: it reads the
+code, finds the issues, and opens fixes on a local branch.
 
 There is no separate API key and no separate runtime. Claude Code is the runtime.
 
@@ -39,7 +39,7 @@ handler gets its own sub-agent looking at it.
 
 | Piece | Where | Role |
 |---|---|---|
-| Slash commands | `claude/commands/soteria-{audit,security,legal,secrets}.md` -> `~/.claude/commands/` | The `/soteria-audit` etc. entrypoints. Each loads the skill with a module. |
+| Slash commands | `claude/commands/{soteria,soteria-security,soteria-legal,soteria-secrets}.md` -> `~/.claude/commands/` | The entrypoints. `/soteria` is the full parallel audit; the others run one area. Each loads the skill with a module. |
 | Skill | `claude/skills/soteria/SKILL.md` -> `~/.claude/skills/soteria/` | The orchestration Claude follows: scope, fan out, synthesize, fix. |
 | Installer | `bin/soteria.js` | `npm install` runs it (postinstall). Copies the skill, commands, and assets into `~/.claude`. `install` / `uninstall` / `status`. |
 | Check registry | `harness/registry.json` | Every check: category, persona, fan-out level, grounding file, autofix capability. Add a check = one entry. |

@@ -43,8 +43,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.18 }}
           >
-            A former black-hat found four startups one query away from disaster
-            — open databases, free $5k subscriptions, leaked face photos.{" "}
+            A former black-hat found four startups one query away from disaster.
+            Open databases, free $5k subscriptions, leaked face photos.{" "}
             <span className="text-parchment">
               Soteria finds it first, on your machine, before anyone else looks.
             </span>

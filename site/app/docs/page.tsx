@@ -5,7 +5,7 @@ import CopyCommand from "../components/CopyCommand";
 import { CHECKS, GITHUB_URL } from "../data/content";
 
 export const metadata: Metadata = {
-  title: "Docs — Soteria",
+  title: "Soteria Docs",
   description: "Install Soteria, run an audit, and read what each check looks for.",
 };
 
@@ -60,7 +60,7 @@ export default function Docs() {
             </p>
 
             <Banner>
-              These docs are a living shell — the canonical reference is the
+              These docs are a living shell. The canonical reference is the
               knowledge base in the repo (<code>security/*.md</code>,{" "}
               <code>legalities/*.md</code>). We&apos;ll generate the full pages
               from those next.
@@ -80,7 +80,7 @@ export default function Docs() {
             <Section id="usage" title="Run an audit">
               <p>
                 From the root of your project, run the audit. Soteria maps your
-                routes and data ownership, then fans out a sub-agent per check —
+                routes and data ownership, then fans out a sub-agent per check,
                 and deeper, per route, per query, per file.
               </p>
               <CodeBlock>{`$ npx soteria audit
@@ -101,7 +101,7 @@ export default function Docs() {
 
             <Section id="commands" title="Commands">
               <ul className="space-y-3">
-                <Cmd name="/audit" desc="Full audit — security + legal — with fixes as local PRs." />
+                <Cmd name="/audit" desc="Full audit, security + legal, with fixes as local PRs." />
                 <Cmd name="/security" desc="Security only: access control, injection, secrets, auth, config." />
                 <Cmd name="/legal" desc="Jurisdiction-aware privacy audit; drafts policy fixes." />
                 <Cmd name="/secrets" desc="Fast scan for leaked keys in code, bundles, and config." />
@@ -135,21 +135,21 @@ export default function Docs() {
               </p>
               <ul className="mt-4 space-y-2">
                 <li>
-                  <code className="text-bronze">shallow</code> — one agent per
+                  <code className="text-bronze">shallow</code>: one agent per
                   check. A fast pass.
                 </li>
                 <li>
-                  <code className="text-bronze">default</code> — balanced.
+                  <code className="text-bronze">default</code>: balanced.
                 </li>
                 <li>
-                  <code className="text-bronze">deep</code> — fans down to
+                  <code className="text-bronze">deep</code>: fans down to
                   per-route and per-query. The default.
                 </li>
               </ul>
             </Section>
 
             <Section id="oath" title="The oath">
-              <p>Two rules, enforced in the schema and the agents — not just promised:</p>
+              <p>Two rules, enforced in the schema and the agents, not just promised:</p>
               <ol className="mt-4 space-y-3">
                 <li>
                   <strong className="text-parchment">It will not lie.</strong>{" "}

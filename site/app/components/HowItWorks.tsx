@@ -5,22 +5,22 @@ const STEPS = [
   {
     n: "01",
     title: "Map the territory",
-    body: "Before anything else, Soteria builds a route + data-ownership map of your app. Every check depends on it — you can't spot a broken ownership check without knowing who owns what.",
+    body: "Before anything else, Soteria builds a route + data-ownership map of your app. Every check depends on it. You can't spot a broken ownership check without knowing who owns what.",
   },
   {
     n: "02",
     title: "Fan out the agents",
-    body: "One sub-agent per check, each fanning out further — per route, per query, per file. A subtle SQL injection in one handler gets its own agent looking only at it. Depth is configurable: a fast pass or a deep, per-query sweep.",
+    body: "One sub-agent per check, each fanning out further: per route, per query, per file. A subtle SQL injection in one handler gets its own agent looking only at it. Depth is configurable: a fast pass or a deep, per-query sweep.",
   },
   {
     n: "03",
     title: "Red-team the gaps",
-    body: "An adversarial agent goes looking for what the category checks missed — the way a real attacker chains small things into a big one.",
+    body: "An adversarial agent goes looking for what the category checks missed, the way a real attacker chains small things into a big one.",
   },
   {
     n: "04",
     title: "Synthesize & remediate",
-    body: "Findings are deduped and ranked by confidence. Validated, autofixable issues become a local fix PR — a branch and a patch. Everything else is flagged with evidence. Nothing is ever pushed.",
+    body: "Findings are deduped and ranked by confidence. Validated, autofixable issues become a local fix PR: a branch and a patch. Everything else is flagged with evidence. Nothing is ever pushed.",
   },
 ];
 

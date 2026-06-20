@@ -96,7 +96,7 @@ function Terminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-bronze/60" />
         <span className="h-2.5 w-2.5 rounded-full bg-verdigris/60" />
         <span className="ml-3 font-mono text-[0.7rem] tracking-wide text-faint">
-          soteria — audit — your-machine
+          soteria · audit · your-machine
         </span>
       </div>
 

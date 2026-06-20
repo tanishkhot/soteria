@@ -13,7 +13,7 @@ export default function Guards() {
           </h2>
           <p className="mt-5 max-w-2xl text-parchment-dim">
             Each category is grounded in a knowledge base the agents read before
-            they look — and each fans out as deep as the risk demands.
+            they look, and each fans out as deep as the risk demands.
           </p>
         </Reveal>
 

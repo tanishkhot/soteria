@@ -14,11 +14,15 @@ npm install -g soteria
 ```
 
 ```
-/soteria-audit       full security + legal audit
+/soteria             full audit: security, secrets, and legal, all at once
 /soteria-security    security only
 /soteria-legal       jurisdiction-aware privacy audit and policy drafting
 /soteria-secrets     fast scan for leaked keys
 ```
+
+`/soteria` is the one to reach for. It fans out the security checks, the secret scan,
+and the legal audit in parallel and gives you a single combined report. The other
+three are there when you want just one area.
 
 No API key. No separate tool to learn. Soteria runs in your Claude Code session and
 uses it to read the code, find the issues, and open fixes.
@@ -185,7 +189,7 @@ The install copies a skill and the four commands into your Claude Code config un
 
 ```
 # open a Claude Code session in your repo, then run one of:
-/soteria-audit
+/soteria            # the full audit, everything in parallel
 /soteria-security
 /soteria-legal
 /soteria-secrets

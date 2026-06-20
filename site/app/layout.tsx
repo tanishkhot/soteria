@@ -24,7 +24,7 @@ const SITE_URL = "https://soteria.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Soteria — deliver your app to safety",
+  title: "Soteria · deliver your app to safety",
   description:
     "An open-source security & legal audit agent for vibe-coded apps. Runs locally, finds the holes attackers look for, and opens fixes as local PRs. It never lies and never leaves your machine.",
   keywords: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "privacy compliance",
   ],
   openGraph: {
-    title: "Soteria — deliver your app to safety",
+    title: "Soteria · deliver your app to safety",
     description:
       "Open-source security & legal audit for vibe-coded apps. Runs locally. Never lies. Never leaves your machine.",
     url: SITE_URL,
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soteria — deliver your app to safety",
+    title: "Soteria · deliver your app to safety",
     description:
       "Open-source security & legal audit for vibe-coded apps. Runs locally. Never lies.",
   },

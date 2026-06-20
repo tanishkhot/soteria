@@ -4,7 +4,7 @@ const RULES = [
   {
     numeral: "I",
     title: "It will not lie to you",
-    body: "No fabricated findings, ever. Every flag carries a calibrated confidence and points at a file:line with an explanation. “Confirmed” is reserved for what's been proven. A clean slice returns nothing — not filler. When Soteria speaks, it's right, or it's honest that it isn't sure.",
+    body: "No fabricated findings, ever. Every flag carries a calibrated confidence and points at a file:line with an explanation. “Confirmed” is reserved for what's been proven. A clean slice returns nothing, not filler. When Soteria speaks, it's right, or it's honest that it isn't sure.",
   },
   {
     numeral: "II",
@@ -26,7 +26,7 @@ export default function Oath() {
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-parchment-dim">
               A security tool you can't trust is worse than none. These two are
-              enforced in the schema, the agents, and the synthesis — not just
+              enforced in the schema, the agents, and the synthesis, not just
               promised here.
             </p>
           </div>

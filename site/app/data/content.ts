@@ -1,52 +1,45 @@
 /* Content drawn from the project's own source material:
-   REDDIT.md (the four real, anonymized breaches) and
-   harness/registry.json (the check categories). */
+   REDDIT.md (the four anonymized private disclosures), the Tea breach
+   (a public 2025 incident), and harness/registry.json (the check categories). */
 
 export type Breach = {
   id: string;
+  kind: "public" | "disclosed";
+  year?: string;
   subject: string;
   finding: string;
   detail: string;
   severity: "CRITICAL" | "HIGH";
-  confidence: number;
 };
 
 export const BREACHES: Breach[] = [
   {
+    id: "TEA",
+    kind: "public",
+    year: "2025",
+    subject: "Tea, the viral women's safety app",
+    finding: "An open database leaked tens of thousands of selfies and IDs",
+    detail:
+      "Days after topping the App Store, Tea's image storage was found wide open, no authentication required. Selfies and government IDs that users had uploaded to prove they were real women were downloadable by anyone. Class-action lawsuits landed within the week.",
+    severity: "CRITICAL",
+  },
+  {
     id: "001",
+    kind: "disclosed",
     subject: "VC-backed crypto exchange",
     finding: "Any user could promote themselves to administrator",
     detail:
-      "Misconfigured middleware and API routes let anyone grant themselves admin — then reconfigure the hot-wallet addresses that payments are received to. Holding KYC documents and transaction history all the while.",
+      "Misconfigured middleware and API routes let anyone grant themselves admin, then reconfigure the hot-wallet addresses that payments are received to. Holding KYC documents and transaction history all the while.",
     severity: "CRITICAL",
-    confidence: 10,
-  },
-  {
-    id: "002",
-    subject: "Streamer-promoted casino",
-    finding: "A single malformed input took the entire site down",
-    detail:
-      "A vibe-coded logic flaw in a core networking service — one everything else was tightly coupled to. Certain malformed inputs triggered an internal DoS that dropped the whole stack until a manual restart. Repeated downtime, direct financial loss.",
-    severity: "HIGH",
-    confidence: 9,
   },
   {
     id: "003",
+    kind: "disclosed",
     subject: "Revenue-generating SaaS",
     finding: "$5,000 subscription tiers, granted for free",
     detail:
-      "Overly permissive Supabase access controls allowed privilege escalation into paid tiers with no payment, alert, or detection. Storage rules also failed to isolate private uploads — face photos and sensitive content were publicly reachable.",
+      "Overly permissive Supabase access controls allowed privilege escalation into paid tiers with no payment, alert, or detection. Storage rules also failed to isolate private uploads, so face photos and sensitive content were publicly reachable.",
     severity: "CRITICAL",
-    confidence: 10,
-  },
-  {
-    id: "004",
-    subject: "Mental-health therapy platform",
-    finding: "Auth logic shipped to the browser — any user impersonated",
-    detail:
-      "An HMAC signing key and the signing logic itself lived client-side. The backend blindly trusted payloads the frontend generated. Recreating the flow made it possible to impersonate arbitrary users and read their private support tickets.",
-    severity: "CRITICAL",
-    confidence: 9,
   },
 ];
 
@@ -91,7 +84,7 @@ export const CHECKS: Check[] = [
   {
     category: "Legal & privacy",
     glyph: "§",
-    blurb: "DPDP (India) and US privacy gaps. Drafts notices — never certifies.",
+    blurb: "DPDP (India) and US privacy gaps. Drafts notices, never certifies.",
     fanout: "your jurisdiction only",
   },
 ];

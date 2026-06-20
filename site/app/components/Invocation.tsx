@@ -25,7 +25,7 @@ export default function Invocation() {
           </p>
           <p className="mx-auto mt-7 max-w-xl text-parchment-dim">
             Soteria carries the senior security engineer’s instincts and the
-            privacy analyst’s checklist — and runs them across your repo while
+            privacy analyst’s checklist, and runs them across your repo while
             you keep building.
           </p>
         </Reveal>

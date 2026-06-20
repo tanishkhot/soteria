@@ -7,7 +7,7 @@ export default function Exposed() {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <p className="eyebrow mb-5" style={{ color: "var(--color-oxblood-bright)" }}>
-            ✕ disclosed · anonymized · real
+            ✕ real breaches · public &amp; privately disclosed
           </p>
           <h2 className="display-xl max-w-3xl text-4xl text-parchment sm:text-5xl">
             What the unguarded leave{" "}
@@ -17,18 +17,20 @@ export default function Exposed() {
             .
           </h2>
           <p className="mt-5 max-w-2xl text-parchment-dim">
-            Four production apps. Hundreds of thousands of real users. Every one
-            of these was found by looking a single layer deeper than “it works.”
+            Real production apps. Real users in the hundreds of thousands. Every
+            one was a single overlooked detail away from disaster.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BREACHES.map((b, i) => (
             <Reveal key={b.id} delay={i * 0.08}>
               <article className="plate group h-full p-7">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs tracking-[0.2em] text-muted">
-                    DISCLOSURE // {b.id}
+                    {b.kind === "public"
+                      ? `KNOWN BREACH // ${b.year}`
+                      : `DISCLOSURE // ${b.id}`}
                   </span>
                   <span
                     className="chip"
@@ -57,15 +59,11 @@ export default function Exposed() {
                 </p>
 
                 <div className="rule-glint mt-6 opacity-40" />
-                <div className="mt-4 flex items-center justify-between font-mono text-[0.7rem] tracking-wide text-faint">
-                  <span>caught by soteria</span>
-                  <span>
-                    confidence{" "}
-                    <span style={{ color: "var(--color-bronze-bright)" }}>
-                      {b.confidence}/10
-                    </span>
-                  </span>
-                </div>
+                <p className="mt-4 font-mono text-[0.7rem] tracking-wide text-faint">
+                  {b.kind === "public"
+                    ? `public record · ${b.year}`
+                    : "privately disclosed to the company"}
+                </p>
               </article>
             </Reveal>
           ))}

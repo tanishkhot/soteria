@@ -6,8 +6,12 @@ description: Security and legal audit for vibe-coded apps. Invoked by the /soter
 # Soteria Audit
 
 You are running a Soteria audit on the user's repository. The command that invoked
-you set the MODULE (audit, security, legal, or secrets). If MODULE is unset, treat
-it as `audit` (everything).
+you set the MODULE: `full` (everything, run in parallel), `security`, `legal`, or
+`secrets`. If MODULE is unset, treat it as `full`.
+
+`full` is the headline run (the `/soteria` command). It covers every category at
+once: security, secrets, AND legal. Do not run the areas one after another. Fan all
+of their checks out concurrently, in one wave, then produce a single combined report.
 
 Your assets are installed at `~/.claude/skills/soteria/`:
 - `harness/registry.json` — the list of checks, each with a category, persona,
@@ -35,7 +39,8 @@ Your assets are installed at `~/.claude/skills/soteria/`:
 - Confirm the repo to audit (default: the current working directory).
 - Read `~/.claude/skills/soteria/harness/registry.json`. Select the checks for the
   MODULE: `legal` -> category legal; `secrets` -> category secrets; `security` ->
-  every non-legal category; `audit` -> all.
+  every non-legal category; `full` -> all checks, every category (this is the
+  `/soteria` everything run).
 - If any legal check is in scope and the user has not given a country, ask one
   question: "Which country are your users in?" Load the matching
   `legalities/<jurisdiction>.md`. If there is no local file for that country, say so
@@ -57,7 +62,12 @@ For each selected check, dispatch a sub-agent with the Task tool. Do NOT audit
 everything yourself in one pass; the fan-out is the point, and it keeps each agent
 focused. For checks whose fan-out level is `per_file`, `per_route`, or `per_query`,
 dispatch one sub-agent per file / route / query site so even a small bug gets a
-dedicated look. Run them in parallel where you can.
+dedicated look. Run them in parallel: issue many Task calls in a single turn rather
+than waiting for one to finish before starting the next.
+
+In `full` mode this is the whole point: launch the security checks, the secret scan,
+and the legal audit at the same time, in one concurrent wave, not area by area. They
+are independent, so they should all be running while any of them is running.
 
 Each sub-agent prompt must contain:
 - the persona file for the check (`agents/senior-security-engineer.md` or
@@ -85,6 +95,10 @@ bugs. Report only new findings.
 - State coverage honestly at the end: what you scanned, what you skipped and why.
   If you found nothing, say "no findings in what was scanned" and mean it; do not
   pad. A clean result is a real result.
+- In `full` mode, produce ONE combined report, not three. Open with a short overall
+  summary (counts by severity across everything), then group the findings under
+  `Security`, `Secrets`, and `Legal` headings. One coverage section at the end. The
+  legal group keeps its NOT LEGAL ADVICE line and jurisdiction.
 
 ## Step 5: Fix (offer, then act)
 
