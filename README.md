@@ -1,18 +1,34 @@
 # Soteria
 
-An open-source security and legal audit harness for vibe-coded apps.
+Security and legal audit for vibe-coded apps, run from inside Claude Code.
 
 You shipped fast. Soteria is the experienced engineer reading your code for the
 holes you did not think about: the broken access control, the leaked key, the SQL
-injection, the privacy policy your country's law actually requires. It runs AI
-sub-agents, one per check, fans them out across your repo, and reports what it
-finds with calibrated confidence.
+injection, the privacy policy your country's law actually requires. It runs as a
+set of Claude Code commands, fans out sub-agents across your repo, and reports what
+it finds with calibrated confidence, then fixes things on a local branch.
+
+## Install and use
 
 ```
-npx soteria security
-npx soteria legal --country IN
-npx soteria secrets
+npm install -g soteria
 ```
+
+That puts the commands into your Claude Code config. Then open a Claude session in
+your repo and run one:
+
+```
+/audit       full security + legal audit
+/security    security only (access control, injection, secrets, auth, config)
+/legal       jurisdiction-aware privacy audit and policy drafting
+/secrets     fast scan for leaked keys
+```
+
+No API key, no separate tool. Soteria runs in your Claude session and uses it to
+read the code, find the issues, and open fixes as local branches. If `npm install`
+could not write to your Claude config, run `soteria install` once by hand.
+
+`soteria status` shows what is installed. `soteria uninstall` removes it.
 
 ## What it is, honestly
 
@@ -27,52 +43,35 @@ This is an early release. Read this before you rely on it.
 - **Legal output is not legal advice.** The legal module flags likely gaps and
   drafts starter privacy policies for your jurisdiction. Have a lawyer review them.
   It never certifies compliance.
+- **It does not push.** Fixes go on a local branch. You review and push.
 - **Detection breadth is still being proven.** It has been validated by hand on a
   real Next.js + Supabase app. The more repos it runs on, the better it gets. Early
   users are part of that. We would rather ship and improve in the open than sit on it.
 
-## Modules
-
-| Command | What it does |
-|---|---|
-| `soteria security` | Full security audit: access control / IDOR, SQL injection, secrets, auth, config, RLS, SSRF, XSS, deserialization, supply chain, plus an adversarial sweep |
-| `soteria legal` | Jurisdiction-aware privacy audit (India DPDP, US CCPA/CPRA today) and policy drafting |
-| `soteria secrets` | Fast standalone scan for leaked keys in code and frontend bundles |
-| `soteria audit` | Run every module |
-
-## Setup
-
-Soteria runs the audit agents through the Anthropic API, so it needs a key, and
-each run spends tokens.
-
-```
-export ANTHROPIC_API_KEY=sk-ant-...
-npx soteria security --path ./my-app
-```
-
-Options: `--path <dir>`, `--country <IN|US>`, `--depth shallow|default|deep`,
-`--ci` (exit non-zero on findings), `--json` (write `soteria-report.json`).
-
 ## How it works
 
 ```
-soteria <module>
-  scan the repo (deterministic: files, routes, query sites)
-  fan out one AI sub-agent per check, grounded in a senior-engineer persona
+/security
+  Claude reads the Soteria skill and the check registry
+  scans your repo (routes, queries, config, data flows)
+  fans out one sub-agent per check, grounded in a senior-engineer persona
     and a knowledge base (OWASP, STRIDE, real audit methodology)
-  each agent returns findings with mandatory confidence + evidence
-  dedup, sort by severity, report; coverage footer says what was skipped
+  each sub-agent returns findings with mandatory confidence + evidence
+  dedups, sorts by severity, reports; says what it skipped
+  offers fixes; on your go, applies them on a local branch
 ```
 
-The persona prompts live in `agents/`, the check registry in `harness/`, the
-security knowledge base in `security/`, and the per-jurisdiction legal rules in
-`legalities/`. Adding a check is one entry in `harness/registry.json`.
+The skill lives at `~/.claude/skills/soteria/SKILL.md`. The persona prompts are in
+`agents/`, the check registry in `harness/`, the security knowledge base in
+`security/`, and the per-jurisdiction legal rules in `legalities/`. Adding a check
+is one entry in `harness/registry.json`.
 
 ## Status
 
-Early. The harness, knowledge base, and three modules are here. Detection has been
-proven by hand, not yet across a large corpus. Issues and findings-that-were-wrong
-reports are welcome; that is how the calibration improves.
+Early. The skill, commands, knowledge base, and three modules (security, legal,
+secrets) are here. `deps` and a CI mode are fast follows. Detection has been proven
+by hand, not yet across a large corpus. Issues and findings-that-were-wrong reports
+are welcome; that is how the calibration improves.
 
 ## License
 

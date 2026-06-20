@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   SOTERIA — "AEGIS" design system
+   One material, two states: bronze gleams, then oxidizes to verdigris.
+   Danger is oxblood — blood and rust on metal.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Canvas — deep obsidian, faintly warm */
+  --color-obsidian: #0c0d10;
+  --color-obsidian-2: #121318;
+  --color-obsidian-3: #181a21;
+
+  /* Bronze / gold — protection, the shield, headline accents */
+  --color-bronze: #c8a45c;
+  --color-bronze-bright: #e6c987;
+  --color-bronze-dim: #8a743f;
+
+  /* Verdigris — the live / safe machine readout (oxidized bronze) */
+  --color-verdigris: #5fb8a0;
+  --color-verdigris-bright: #7fe7d0;
+  --color-verdigris-dim: #3c6f62;
+
+  /* Oxblood — danger, criticals only */
+  --color-oxblood: #a63d40;
+  --color-oxblood-bright: #e5484d;
+
+  /* Parchment — text */
+  --color-parchment: #ede8dd;
+  --color-parchment-dim: #b6afa0;
+  --color-muted: #8a8578;
+  --color-faint: #565248;
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  --shadow-relief: 0 1px 0 0 rgb(255 255 255 / 0.04),
+    0 24px 60px -20px rgb(0 0 0 / 0.6);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  /* layered atmosphere: warm vignette + cool depth + faint starfield */
+  background-color: var(--color-obsidian);
+  background-image:
+    radial-gradient(
+      1200px 800px at 50% -10%,
+      rgba(200, 164, 92, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 700px at 85% 110%,
+      rgba(95, 184, 160, 0.05),
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Typography helpers ────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 340;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+
+/* ── Textures ──────────────────────────────────────────────── */
+
+/* fine engraved guilloché grid */
+.engrave-grid {
+  background-image:
+    linear-gradient(rgba(200, 164, 92, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 164, 92, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
+}
+
+/* film grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* hairline divider with a bronze glint in the middle */
+.rule-glint {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 164, 92, 0.35) 50%,
+    transparent
+  );
+}
+
+/* ── Components ────────────────────────────────────────────── */
+
+.btn-bronze {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 2px;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: #1a1407;
+  background: linear-gradient(
+    180deg,
+    var(--color-bronze-bright),
+    var(--color-bronze)
+  );
+  border: 1px solid var(--color-bronze-bright);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 10px 30px -10px rgba(200, 164, 92, 0.45);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease;
+}
+.btn-bronze:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 16px 40px -12px rgba(230, 201, 135, 0.6);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 2px;
+  padding: 0.85rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-parchment);
+  border: 1px solid rgba(237, 232, 221, 0.16);
+  background: rgba(237, 232, 221, 0.02);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.18s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(200, 164, 92, 0.5);
+  background: rgba(200, 164, 92, 0.06);
+  transform: translateY(-1px);
+}
+
+/* faint engraved card */
+.plate {
+  position: relative;
+  border: 1px solid rgba(237, 232, 221, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%),
+    var(--color-obsidian-2);
+  border-radius: 3px;
+}
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(200, 164, 92, 0.25),
+    transparent 35%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* mono chip */
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+}
+
+/* ── Keyframe atmosphere ───────────────────────────────────── */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▌";
+  margin-left: 1px;
+  color: var(--color-verdigris-bright);
+  animation: blink 1.1s steps(1) infinite;
+}
