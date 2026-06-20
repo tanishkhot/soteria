@@ -1,0 +1,6 @@
+node_modules/
+soteria-report.json
+*.log
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,42 @@
+{
+  "name": "soteria",
+  "version": "0.1.0",
+  "description": "An open-source security and legal audit harness for vibe-coded apps. Fans out AI sub-agents per check, reports with calibrated confidence, never fakes a finding.",
+  "type": "module",
+  "bin": {
+    "soteria": "bin/soteria.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "harness/",
+    "agents/",
+    "security/",
+    "legalities/"
+  ],
+  "scripts": {
+    "start": "node bin/soteria.js"
+  },
+  "keywords": [
+    "security",
+    "audit",
+    "privacy",
+    "dpdp",
+    "gdpr",
+    "ccpa",
+    "vibe-coding",
+    "supabase",
+    "nextjs",
+    "owasp",
+    "ai"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1"
+  },
+  "license": "MIT",
+  "author": "Tanish Khot",
+  "_note": "If the bare name 'soteria' is taken on npm, publish under a scope (e.g. @tanishkhot/soteria); the bin stays 'soteria' so 'npx soteria' still works."
+}
