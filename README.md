@@ -215,7 +215,7 @@ pass that spawns a sub-agent per route and per query).
 
 | Path | Role |
 |---|---|
-| `claude/skills/soteria/SKILL.md` | The orchestration Claude follows: scope, fan out, synthesize, fix. |
+| `claude/soteria/SKILL.md` | The orchestration Claude follows: scope, fan out, synthesize, fix. |
 | `claude/commands/soteria-*.md` | The four slash-command entrypoints. |
 | `bin/soteria.js` | The installer. Copies the skill, commands, and knowledge base into `~/.claude`. |
 | `harness/registry.json` | Every check: category, persona, fan-out level, grounding file, autofix capability. Adding a check is one entry here. |

@@ -1,9 +1,8 @@
----
-name: soteria
-description: Security and legal audit for vibe-coded apps. Invoked by the /soteria-audit, /soteria-security, /soteria-legal, and /soteria-secrets commands. Fans out sub-agents per check, reports with calibrated confidence, never fakes a finding, and offers fixes as local PRs.
----
-
 # Soteria Audit
+
+This is the Soteria orchestration. It is loaded by the `/soteria`, `/soteria-security`,
+`/soteria-legal`, and `/soteria-secrets` commands; it is not a standalone command
+itself. It lives at `~/.claude/soteria/SKILL.md`.
 
 You are running a Soteria audit on the user's repository. The command that invoked
 you set the MODULE: `full` (everything, run in parallel), `security`, `legal`, or
@@ -13,7 +12,7 @@ you set the MODULE: `full` (everything, run in parallel), `security`, `legal`, o
 once: security, secrets, AND legal. Do not run the areas one after another. Fan all
 of their checks out concurrently, in one wave, then produce a single combined report.
 
-Your assets are installed at `~/.claude/skills/soteria/`:
+Your assets are installed at `~/.claude/soteria/`:
 - `harness/registry.json` — the list of checks, each with a category, persona,
   fan-out level, grounding file, and whether it can autofix.
 - `harness/finding.schema.json` — the output shape every finding must take.
@@ -37,7 +36,7 @@ Your assets are installed at `~/.claude/skills/soteria/`:
 ## Step 1: Scope
 
 - Confirm the repo to audit (default: the current working directory).
-- Read `~/.claude/skills/soteria/harness/registry.json`. Select the checks for the
+- Read `~/.claude/soteria/harness/registry.json`. Select the checks for the
   MODULE: `legal` -> category legal; `secrets` -> category secrets; `security` ->
   every non-legal category; `full` -> all checks, every category (this is the
   `/soteria` everything run).

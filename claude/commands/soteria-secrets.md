@@ -4,7 +4,7 @@ description: Soteria fast secret scan of this repo (leaked keys in code, fronten
 
 Run a Soteria audit on this repository with MODULE=secrets.
 
-Read `~/.claude/skills/soteria/SKILL.md` and follow it exactly, start to finish.
+Read `~/.claude/soteria/SKILL.md` and follow it exactly, start to finish.
 This is the fast scan: focus on leaked keys and secrets in source, config, and
 frontend bundles. Honor the hard rules: never invent a finding, redact any real
 secret you find, and never push to git. For a leaked secret, tell the user to

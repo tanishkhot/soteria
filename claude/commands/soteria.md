@@ -4,7 +4,7 @@ description: Soteria full audit of this repo. Runs security, secrets, and legal 
 
 Run the full Soteria audit on this repository with MODULE=full.
 
-Read `~/.claude/skills/soteria/SKILL.md` and follow it exactly, start to finish.
+Read `~/.claude/soteria/SKILL.md` and follow it exactly, start to finish.
 
 This is the everything-at-once run. Do NOT do the areas one after another. Fan out
 the security checks, the secret scan, and the legal audit concurrently, in one wave

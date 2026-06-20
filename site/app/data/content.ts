@@ -1,45 +1,67 @@
-/* Content drawn from the project's own source material:
-   REDDIT.md (the four anonymized private disclosures), the Tea breach
-   (a public 2025 incident), and harness/registry.json (the check categories). */
+/* Real, cited cases. Every card links to its source.
+   Honesty rule (the same one the product enforces): only Tea is tagged as
+   litigation, because as of mid-2026 it's the one clear case of a vibe-coded
+   app actually being sued. The others are documented breaches/studies, and
+   are labelled as exactly that. The check categories come from
+   harness/registry.json. */
 
 export type Breach = {
   id: string;
-  kind: "public" | "disclosed";
-  year?: string;
+  kicker: string; // honest case type: LAWSUIT / DATA BREACH / FIELD STUDY
+  isLawsuit: boolean;
   subject: string;
   finding: string;
   detail: string;
   severity: "CRITICAL" | "HIGH";
+  status: string; // short honest status line
+  source: { label: string; url: string };
 };
 
 export const BREACHES: Breach[] = [
   {
-    id: "TEA",
-    kind: "public",
-    year: "2025",
+    id: "tea",
+    kicker: "LAWSUIT",
+    isLawsuit: true,
     subject: "Tea, the viral women's safety app",
     finding: "An open database leaked tens of thousands of selfies and IDs",
     detail:
-      "Days after topping the App Store, Tea's image storage was found wide open, no authentication required. Selfies and government IDs that users had uploaded to prove they were real women were downloadable by anyone. Class-action lawsuits landed within the week.",
+      "Days after topping the App Store, Tea's image storage was found wide open, no authentication required. Roughly 72,000 images leaked, including about 13,000 verification selfies and photo IDs. Ten-plus suits followed; five federal class actions are now consolidated in the Northern District of California, alongside Illinois biometric-privacy claims.",
     severity: "CRITICAL",
+    status: "10+ lawsuits · 2025",
+    source: {
+      label: "ClassAction.org",
+      url: "https://www.classaction.org/data-breach-lawsuits/tea-july-2025",
+    },
   },
   {
-    id: "001",
-    kind: "disclosed",
-    subject: "VC-backed crypto exchange",
-    finding: "Any user could promote themselves to administrator",
+    id: "lovable",
+    kicker: "DATA BREACH",
+    isLawsuit: false,
+    subject: "An app built on Lovable",
+    finding: "Strangers could read other users' private data",
     detail:
-      "Misconfigured middleware and API routes let anyone grant themselves admin, then reconfigure the hot-wallet addresses that payments are received to. Holding KYC documents and transaction history all the while.",
+      "A researcher found that “the AI that vibe-coded the Supabase backend implemented it with flawed access control logic.” The auth check was inverted, blocking the right users and letting in the wrong ones, exposing 18,697 user records including full PII on 870 people. The platform calls security the user's responsibility.",
     severity: "CRITICAL",
+    status: "documented breach · 2026",
+    source: {
+      label: "The Register",
+      url: "https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities/",
+    },
   },
   {
-    id: "003",
-    kind: "disclosed",
-    subject: "Revenue-generating SaaS",
-    finding: "$5,000 subscription tiers, granted for free",
+    id: "redaccess",
+    kicker: "FIELD STUDY",
+    isLawsuit: false,
+    subject: "380,000 vibe-coded apps, scanned",
+    finding: "About 5,000 were leaking sensitive data",
     detail:
-      "Overly permissive Supabase access controls allowed privilege escalation into paid tiers with no payment, alert, or detection. Storage rules also failed to isolate private uploads, so face photos and sensitive content were publicly reachable.",
-    severity: "CRITICAL",
+      "Security firm RedAccess scanned roughly 380,000 apps built on Lovable, Base44, Replit, and Netlify. Around 5,000 leaked sensitive corporate or personal data, medical records, financials, internal strategy docs, customer chat logs, often because the apps shipped publicly by default with no row-level security.",
+    severity: "HIGH",
+    status: "industry-wide · 2026",
+    source: {
+      label: "Axios",
+      url: "https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy",
+    },
   },
 ];
 

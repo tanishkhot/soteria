@@ -14,7 +14,11 @@ import { dirname, join } from "node:path";
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CLAUDE = join(homedir(), ".claude");
-const SKILL_DIR = join(CLAUDE, "skills", "soteria");
+// The orchestration + knowledge base live in a plain support dir, NOT under
+// ~/.claude/skills, on purpose: it should not register as a slash command and
+// collide with the /soteria command. The commands load it by path.
+const SKILL_DIR = join(CLAUDE, "soteria");
+const LEGACY_SKILL_DIR = join(CLAUDE, "skills", "soteria"); // removed on install/uninstall
 const CMD_DIR = join(CLAUDE, "commands");
 
 // The knowledge base and orchestration assets the skill needs at runtime.
@@ -26,11 +30,14 @@ const COMMANDS = ["soteria.md", "soteria-security.md", "soteria-legal.md", "sote
 const LEGACY_COMMANDS = ["audit.md", "security.md", "legal.md", "secrets.md", "soteria-audit.md"];
 
 function install() {
+  // Migrate away from the old ~/.claude/skills/soteria location if present.
+  if (existsSync(LEGACY_SKILL_DIR)) rmSync(LEGACY_SKILL_DIR, { recursive: true, force: true });
+
   mkdirSync(SKILL_DIR, { recursive: true });
   mkdirSync(CMD_DIR, { recursive: true });
 
-  // The skill file itself.
-  copyFileSync(join(PKG, "claude", "skills", "soteria", "SKILL.md"), join(SKILL_DIR, "SKILL.md"));
+  // The orchestration file itself.
+  copyFileSync(join(PKG, "claude", "soteria", "SKILL.md"), join(SKILL_DIR, "SKILL.md"));
 
   // The assets next to it, so the skill can read them at ~/.claude/skills/soteria/<asset>.
   for (const a of ASSETS) {
@@ -49,7 +56,7 @@ function install() {
   }
 
   console.log("Soteria installed into " + CLAUDE);
-  console.log("  skill:    " + SKILL_DIR);
+  console.log("  files:    " + SKILL_DIR);
   console.log("  commands: " + COMMANDS.map((c) => "/" + c.replace(/\.md$/, "")).join("  "));
   console.log("");
   console.log("Open a new Claude Code session in a repo and run /soteria for the full");
@@ -60,6 +67,7 @@ function install() {
 
 function uninstall() {
   rmSync(SKILL_DIR, { recursive: true, force: true });
+  rmSync(LEGACY_SKILL_DIR, { recursive: true, force: true });
   for (const c of [...COMMANDS, ...LEGACY_COMMANDS]) {
     const p = join(CMD_DIR, c);
     if (existsSync(p)) rmSync(p, { force: true });
@@ -70,7 +78,7 @@ function uninstall() {
 function status() {
   const skill = existsSync(join(SKILL_DIR, "SKILL.md"));
   const cmds = existsSync(CMD_DIR) ? readdirSync(CMD_DIR).filter((f) => COMMANDS.includes(f)) : [];
-  console.log("skill installed: " + (skill ? "yes" : "no") + " (" + SKILL_DIR + ")");
+  console.log("orchestration installed: " + (skill ? "yes" : "no") + " (" + SKILL_DIR + ")");
   console.log("commands installed: " + (cmds.length ? cmds.map((c) => "/" + c.replace(/\.md$/, "")).join("  ") : "none"));
 }
 
