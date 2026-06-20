@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "soteria/harness/finding.schema.json",
+  "title": "Soteria Finding",
+  "description": "The single output shape every sub-agent must return for every finding. The honesty contract lives here: confidence is mandatory, evidence is mandatory, and a claim Soteria cannot ground is not allowed to masquerade as fact. A sub-agent that finds nothing returns an empty findings array, never a filler finding.",
+  "type": "object",
+  "required": ["check_id", "findings", "coverage"],
+  "properties": {
+    "check_id": {
+      "type": "string",
+      "description": "The registry id of the check that produced this (e.g. access-control.idor, injection.sql, legal.dpdp-notice)."
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "coverage": {
+      "type": "object",
+      "description": "What this sub-agent actually looked at. Honesty about scope: if the agent could not read something, it says so here instead of pretending full coverage.",
+      "required": ["scanned", "skipped"],
+      "properties": {
+        "scanned": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Files, routes, or queries actually inspected."
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "reason"],
+            "properties": {
+              "target": { "type": "string" },
+              "reason": { "type": "string", "description": "Why it was not inspected (too large, unreadable, out of stack scope, depth cap reached)." }
+            }
+          },
+          "description": "What was NOT inspected and why. Never silently drop coverage."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "required": ["title", "category", "severity", "confidence", "claim_status", "evidence", "fix"],
+      "properties": {
+        "title": { "type": "string", "description": "One line, specific. 'IDOR on GET /api/orders/:id lets any user read any order.' Not 'possible access control issue.'" },
+        "category": {
+          "type": "string",
+          "enum": ["access-control", "injection", "secrets", "crypto", "auth", "config", "ssrf", "xss", "deserialization", "supply-chain", "ci-cd", "infra", "llm-ai", "logging", "legal"],
+          "description": "Maps to a security knowledge-base domain or to legal."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low", "informational"],
+          "description": "Impact if real. Independent of confidence."
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "How sure Soteria is this is real. THE honesty dial. 9-10: traced end to end, no ownership/validation check exists, reproducible. 6-8: strong code-level signal, not yet reproduced. 3-5: pattern match that often means a bug but needs a human to confirm. 1-2: a hunch worth a look. Never inflate."
+        },
+        "claim_status": {
+          "type": "string",
+          "enum": ["confirmed", "likely", "possible", "uncertain"],
+          "description": "Plain-English honesty label that travels with the finding into the report and PR. 'confirmed' is reserved for things Soteria proved (e.g. a reproduction). When unsure, it must say 'possible' or 'uncertain' and say why, never dress a guess as a fact."
+        },
+        "evidence": {
+          "type": "object",
+          "required": ["path", "explanation"],
+          "description": "Mandatory. A finding with no evidence is not a finding. This is what makes the claim checkable.",
+          "properties": {
+            "path": { "type": "string", "description": "file:line where the issue lives." },
+            "code": { "type": "string", "description": "The exact offending snippet, secrets redacted." },
+            "explanation": { "type": "string", "description": "Why this is exploitable, traced concretely: the input, the sink, the missing control." },
+            "reproduction": { "type": "string", "description": "If claim_status is 'confirmed', the exact steps/request that demonstrate it. Empty otherwise." }
+          }
+        },
+        "fix": {
+          "type": "object",
+          "required": ["summary", "can_autofix"],
+          "properties": {
+            "summary": { "type": "string", "description": "The concrete change. Name the control to add and where." },
+            "can_autofix": { "type": "boolean", "description": "Whether Soteria can generate a validated patch. If false, it flags and explains, it does not open a half-right PR." },
+            "patch": { "type": "string", "description": "Unified diff when can_autofix is true and the fix was validated. Empty otherwise." }
+          }
+        },
+        "false_positive_guard": {
+          "type": "string",
+          "description": "What would make this finding wrong, and whether the agent checked for it. Forces the agent to argue against itself before reporting."
+        },
+        "fingerprint": { "type": "string", "description": "Stable dedup key: path:line:category. Lets the orchestrator merge duplicate findings from overlapping sub-agents." }
+      }
+    }
+  }
+}

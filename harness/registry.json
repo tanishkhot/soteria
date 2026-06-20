@@ -1,0 +1,234 @@
+{
+  "$schema_note": "The Soteria check registry. The orchestrator reads this to decide what sub-agents to spawn. Adding a check is one entry here; no orchestrator change. Each check declares how it fans out, which knowledge-base file grounds it, the persona it runs under, and whether it can autofix. fan_out controls the nested workflow: 'check' = one agent for the whole check, 'per_file' = one sub-agent per relevant file, 'per_route' = one per route, 'per_query' = one per db query site. Deeper fan_out finds smaller bugs at higher token cost; the orchestrator can cap depth per run.",
+  "version": "0.1.0",
+  "personas": {
+    "security": "agents/senior-security-engineer.md",
+    "legal": "agents/compliance-analyst.md"
+  },
+  "depth_caps": {
+    "shallow": ["check"],
+    "default": ["check", "per_file"],
+    "deep": ["check", "per_file", "per_route", "per_query"]
+  },
+  "checks": [
+    {
+      "id": "map.route-ownership",
+      "title": "Build the route + data-ownership map",
+      "category": "access-control",
+      "persona": "security",
+      "kind": "map",
+      "fan_out": "check",
+      "grounding": "security/access-control.md",
+      "produces": "route_graph",
+      "note": "Milestone zero. Extracts every route, the auth boundary, and which resource each route returns and who owns it. Every per_route fan-out below consumes this. Runs first; other checks depend on it.",
+      "depends_on": [],
+      "can_autofix": false
+    },
+    {
+      "id": "access-control.idor",
+      "title": "Broken access control / IDOR",
+      "category": "access-control",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_route",
+      "grounding": "security/access-control.md",
+      "depends_on": ["map.route-ownership"],
+      "can_autofix": true,
+      "autofix_note": "Add the server-side ownership check. PR only opens if a reproduction proves the IDOR closed (build + tests pass)."
+    },
+    {
+      "id": "access-control.privilege-escalation",
+      "title": "Privilege escalation / self-promote to admin",
+      "category": "access-control",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_route",
+      "grounding": "security/access-control.md",
+      "depends_on": ["map.route-ownership"],
+      "can_autofix": true
+    },
+    {
+      "id": "injection.sql",
+      "title": "SQL / NoSQL injection, including subtle ORM-escape cases",
+      "category": "injection",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_query",
+      "grounding": "security/injection.md",
+      "depends_on": ["map.route-ownership"],
+      "can_autofix": true,
+      "autofix_note": "Parameterize the query. One sub-agent per query site so the small ones are not missed."
+    },
+    {
+      "id": "injection.command",
+      "title": "Command injection (exec, os.system, subprocess shell=True, exec.Command sh)",
+      "category": "injection",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_file",
+      "grounding": "security/injection.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "injection.template-path-ldap",
+      "title": "Template injection, path traversal, LDAP injection",
+      "category": "injection",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/injection.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "secrets.exposed",
+      "title": "Secrets in source, frontend bundles, git history, logs, errors, URLs",
+      "category": "secrets",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_file",
+      "grounding": "security/secrets-and-crypto.md",
+      "depends_on": [],
+      "can_autofix": false,
+      "autofix_note": "Never auto-commit a rotated secret. Flag, redact in the report, and tell the user to rotate and move to env."
+    },
+    {
+      "id": "secrets.frontend-trust-boundary",
+      "title": "Auth/signing logic or keys pushed into the frontend (the therapy-app class)",
+      "category": "secrets",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_file",
+      "grounding": "security/secrets-and-crypto.md",
+      "depends_on": [],
+      "can_autofix": false
+    },
+    {
+      "id": "crypto.misuse",
+      "title": "Weak hashing, predictable randomness, non-constant-time compares, AES-ECB, hardcoded keys",
+      "category": "crypto",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/secrets-and-crypto.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "auth.session-jwt",
+      "title": "Session and JWT failures: missing expiry, weak verification, client-trusted auth",
+      "category": "auth",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_file",
+      "grounding": "security/auth-and-config.md",
+      "depends_on": ["map.route-ownership"],
+      "can_autofix": true
+    },
+    {
+      "id": "config.misconfiguration",
+      "title": "Wildcard CORS, TLS verify disabled, debug on, verbose errors, permissive storage/RLS",
+      "category": "config",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/auth-and-config.md",
+      "depends_on": [],
+      "can_autofix": true,
+      "autofix_note": "Supabase RLS lives in the DB. Autofix only when policies are in version-controlled migrations; otherwise flag with the exact policy to add."
+    },
+    {
+      "id": "ssrf.outbound",
+      "title": "SSRF via user-controlled outbound URLs",
+      "category": "ssrf",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/auth-and-config.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "xss.sinks",
+      "title": "XSS via dangerouslySetInnerHTML, v-html, innerHTML, html_safe, raw()",
+      "category": "xss",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/injection.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "deserialization.untrusted",
+      "title": "Unsafe deserialization (pickle, yaml.load, marshal, untrusted typed JSON)",
+      "category": "deserialization",
+      "persona": "security",
+      "severity_ceiling": "critical",
+      "fan_out": "per_file",
+      "grounding": "security/injection.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "llm-ai.prompt-injection",
+      "title": "User input into system prompts or tool schemas, unsanitized LLM output",
+      "category": "llm-ai",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/auth-and-config.md",
+      "depends_on": [],
+      "can_autofix": true
+    },
+    {
+      "id": "supply-chain.deps-ci-infra",
+      "title": "Known-CVE deps, install scripts, pull_request_target, unpinned actions, root containers, prod creds in config",
+      "category": "supply-chain",
+      "persona": "security",
+      "severity_ceiling": "high",
+      "fan_out": "per_file",
+      "grounding": "security/auth-and-config.md",
+      "depends_on": [],
+      "can_autofix": false
+    },
+    {
+      "id": "redteam.sweep",
+      "title": "Adversarial pass: find what the category checks missed",
+      "category": "access-control",
+      "persona": "security",
+      "kind": "adversarial",
+      "fan_out": "check",
+      "grounding": "agents/senior-security-engineer.md",
+      "note": "Runs last, after the category checks. Gets their findings and hunts the gaps: integration boundaries, swallowed errors, frontend-validated/backend-trusted, config-dependent bugs.",
+      "depends_on": ["access-control.idor", "injection.sql", "secrets.exposed", "auth.session-jwt"],
+      "can_autofix": false
+    },
+    {
+      "id": "legal.dpdp-notice",
+      "title": "India DPDP: PII collected with no privacy notice / consent / policy",
+      "category": "legal",
+      "persona": "legal",
+      "severity_ceiling": "high",
+      "fan_out": "check",
+      "grounding": "legalities/india-dpdp.md",
+      "jurisdiction": "IN",
+      "depends_on": [],
+      "can_autofix": true,
+      "autofix_note": "Draft the policy + /privacy surface + signup link as a PR. NOT LEGAL ADVICE disclaimer mandatory. Flags, never certifies."
+    },
+    {
+      "id": "legal.us-privacy",
+      "title": "US CCPA/CPRA + sectoral: PII with missing required disclosures / opt-out",
+      "category": "legal",
+      "persona": "legal",
+      "severity_ceiling": "high",
+      "fan_out": "check",
+      "grounding": "legalities/us-privacy.md",
+      "jurisdiction": "US",
+      "depends_on": [],
+      "can_autofix": true
+    }
+  ]
+}
