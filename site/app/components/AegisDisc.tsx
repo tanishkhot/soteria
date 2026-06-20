@@ -23,9 +23,12 @@ const SEGMENTS: Seg[] = [
   { label: "LEGAL", status: "pass" },
 ];
 
+// round to 3dp so server and client emit byte-identical SVG (no hydration drift)
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
 function polar(r: number, angleDeg: number) {
   const a = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: C + r * Math.cos(a), y: C + r * Math.sin(a) };
+  return { x: r3(C + r * Math.cos(a)), y: r3(C + r * Math.sin(a)) };
 }
 
 /** annular arc segment path between two radii and two angles */

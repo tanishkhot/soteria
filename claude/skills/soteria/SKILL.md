@@ -1,6 +1,6 @@
 ---
 name: soteria
-description: Security and legal audit for vibe-coded apps. Invoked by the /audit, /security, /legal, and /secrets commands. Fans out sub-agents per check, reports with calibrated confidence, never fakes a finding, and offers fixes as local PRs.
+description: Security and legal audit for vibe-coded apps. Invoked by the /soteria-audit, /soteria-security, /soteria-legal, and /soteria-secrets commands. Fans out sub-agents per check, reports with calibrated confidence, never fakes a finding, and offers fixes as local PRs.
 ---
 
 # Soteria Audit

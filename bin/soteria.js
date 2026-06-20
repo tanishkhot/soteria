@@ -19,7 +19,10 @@ const CMD_DIR = join(CLAUDE, "commands");
 
 // The knowledge base and orchestration assets the skill needs at runtime.
 const ASSETS = ["harness", "agents", "security", "legalities"];
-const COMMANDS = ["audit.md", "security.md", "legal.md", "secrets.md"];
+const COMMANDS = ["soteria-audit.md", "soteria-security.md", "soteria-legal.md", "soteria-secrets.md"];
+// Generic names shipped in 0.2.0; remove them on install/uninstall so an upgrade
+// does not leave orphaned /audit, /security, /legal, /secrets behind.
+const LEGACY_COMMANDS = ["audit.md", "security.md", "legal.md", "secrets.md"];
 
 function install() {
   mkdirSync(SKILL_DIR, { recursive: true });
@@ -33,6 +36,12 @@ function install() {
     cpSync(join(PKG, a), join(SKILL_DIR, a), { recursive: true });
   }
 
+  // Remove any legacy generic-named commands from a previous version.
+  for (const c of LEGACY_COMMANDS) {
+    const p = join(CMD_DIR, c);
+    if (existsSync(p)) rmSync(p, { force: true });
+  }
+
   // The slash commands.
   for (const c of COMMANDS) {
     copyFileSync(join(PKG, "claude", "commands", c), join(CMD_DIR, c));
@@ -42,14 +51,15 @@ function install() {
   console.log("  skill:    " + SKILL_DIR);
   console.log("  commands: " + COMMANDS.map((c) => "/" + c.replace(/\.md$/, "")).join("  "));
   console.log("");
-  console.log("Open a new Claude Code session in a repo and run /audit (or /security,");
-  console.log("/legal, /secrets). Soteria reports with calibrated confidence, never fakes a");
-  console.log("finding, and keeps fixes on a local branch. Legal output is not legal advice.");
+  console.log("Open a new Claude Code session in a repo and run /soteria-audit (or");
+  console.log("/soteria-security, /soteria-legal, /soteria-secrets). Soteria reports with");
+  console.log("calibrated confidence, never fakes a finding, and keeps fixes on a local");
+  console.log("branch. Legal output is not legal advice.");
 }
 
 function uninstall() {
   rmSync(SKILL_DIR, { recursive: true, force: true });
-  for (const c of COMMANDS) {
+  for (const c of [...COMMANDS, ...LEGACY_COMMANDS]) {
     const p = join(CMD_DIR, c);
     if (existsSync(p)) rmSync(p, { force: true });
   }

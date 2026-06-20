@@ -18,10 +18,10 @@ That puts the commands into your Claude Code config. Then open a Claude session 
 your repo and run one:
 
 ```
-/audit       full security + legal audit
-/security    security only (access control, injection, secrets, auth, config)
-/legal       jurisdiction-aware privacy audit and policy drafting
-/secrets     fast scan for leaked keys
+/soteria-audit       full security + legal audit
+/soteria-security    security only (access control, injection, secrets, auth, config)
+/soteria-legal       jurisdiction-aware privacy audit and policy drafting
+/soteria-secrets     fast scan for leaked keys
 ```
 
 No API key, no separate tool. Soteria runs in your Claude session and uses it to
@@ -51,7 +51,7 @@ This is an early release. Read this before you rely on it.
 ## How it works
 
 ```
-/security
+/soteria-security
   Claude reads the Soteria skill and the check registry
   scans your repo (routes, queries, config, data flows)
   fans out one sub-agent per check, grounded in a senior-engineer persona
