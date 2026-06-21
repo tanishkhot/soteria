@@ -1,5 +1,5 @@
 {
-  "name": "soteria",
+  "name": "soteria-audit",
   "version": "0.2.0",
   "description": "Security and legal audit for vibe-coded apps. Installs /audit, /security, /legal, and /secrets into Claude Code. Fans out sub-agents per check, reports with calibrated confidence, never fakes a finding.",
   "type": "module",
@@ -36,5 +36,13 @@
   },
   "license": "MIT",
   "author": "Tanish Khot",
-  "_note": "Runtime is the user's Claude Code session; no API key, no separate dependency. The postinstall copies the skill and commands into ~/.claude. If the name 'soteria' is taken on npm, publish under a scope; the bin stays 'soteria'."
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanishkhot/soteria.git"
+  },
+  "homepage": "https://github.com/tanishkhot/soteria#readme",
+  "bugs": {
+    "url": "https://github.com/tanishkhot/soteria/issues"
+  },
+  "_note": "npm package name is 'soteria-audit' (the bare 'soteria' was taken). The bin stays 'soteria', so after install the /soteria commands and the `soteria` CLI work. Runtime is the user's Claude Code session; no API key. The postinstall copies the commands and orchestration into ~/.claude."
 }

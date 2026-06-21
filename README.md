@@ -1,5 +1,7 @@
 # Soteria
 
+**[soteria.dev](https://soteria.dev)** · _website placeholder — goes live once deployed to Vercel ([source in `site/`](site/))_
+
 Security and legal audit for vibe-coded apps, run from inside Claude Code.
 
 You shipped fast. Soteria is the experienced engineer reading your code for the
@@ -10,7 +12,7 @@ sub-agents across your code, reports what it finds with calibrated confidence, a
 fixes things on a local branch.
 
 ```
-npm install -g soteria
+npm install -g soteria-audit
 ```
 
 ```
@@ -181,7 +183,7 @@ Two deliberate exceptions:
 ## Install and use
 
 ```
-npm install -g soteria
+npm install -g soteria-audit
 ```
 
 The install copies a skill and the four commands into your Claude Code config under
