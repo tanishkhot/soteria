@@ -6,14 +6,24 @@ Security and legal audit for vibe-coded apps, run from inside Claude Code.
 
 You shipped fast. Soteria is the experienced engineer reading your code for the
 holes you did not think about: the broken access control, the leaked key, the SQL
-injection, the privacy policy your country's law actually requires. You install it
-with npm, open a Claude session in your repo, and run one command. It fans out
+injection, the privacy policy your country's law actually requires. You set it up
+once, open a Claude session in your repo, and run one command. It fans out
 sub-agents across your code, reports what it finds with calibrated confidence, and
 fixes things on a local branch.
 
+**The simplest way to use it: paste one prompt into Claude Code.** Open a session in
+the repo you want to audit and paste this:
+
 ```
-npm install -g soteria-audit
+Install Soteria and run a full audit on this repository.
+1. git clone --depth 1 https://github.com/tanishkhot/soteria /tmp/soteria
+2. cd /tmp/soteria && ./setup
+3. Then read ~/.claude/soteria/SKILL.md and follow it with MODULE=full to audit my repo.
 ```
+
+That clones Soteria, installs the `/soteria` commands for next time, and runs the
+full audit now. No npm, no API key, nothing to sign up for. After this, in any Claude
+session you just type:
 
 ```
 /soteria             full audit: security, secrets, and legal, all at once
@@ -182,29 +192,32 @@ Two deliberate exceptions:
 
 ## Install and use
 
-```
-npm install -g soteria-audit
-```
-
-The install copies a skill and the four commands into your Claude Code config under
-`~/.claude`. Then, in any repo:
+Soteria is one repo. There is nothing to publish, install from a registry, or sign
+up for. The quickstart prompt above does all of this for you; here is the same thing
+by hand if you would rather:
 
 ```
-# open a Claude Code session in your repo, then run one of:
-/soteria            # the full audit, everything in parallel
+git clone --depth 1 https://github.com/tanishkhot/soteria
+cd soteria && ./setup
+```
+
+`./setup` copies the orchestration and the four commands into your Claude Code config
+(`~/.claude/soteria/` and `~/.claude/commands/`). After that, every Claude session has
+the commands:
+
+```
+/soteria             the full audit, everything in parallel
 /soteria-security
 /soteria-legal
 /soteria-secrets
 ```
 
-Your target users already have Claude Code, so there is nothing else to set up. If
-the npm install could not write to your Claude config (a locked-down environment, for
-example), run the installer by hand once:
+Your users already have Claude Code, so there is nothing else to set up. Managing the
+install:
 
 ```
-soteria install     # copy the skill and commands into ~/.claude
-soteria status      # show what is installed
-soteria uninstall   # remove it all
+node bin/soteria.js status      # show what is installed
+node bin/soteria.js uninstall   # remove it all
 ```
 
 Options you can give the commands in the session: which country your users are in

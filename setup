@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Soteria setup, GStack-style. Run once after cloning:
+#   git clone --depth 1 https://github.com/tanishkhot/soteria && cd soteria && ./setup
+# It installs the /soteria, /soteria-security, /soteria-legal, /soteria-secrets
+# commands into your Claude Code config (~/.claude). No npm, no API key.
+set -e
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+node "$DIR/bin/soteria.js" install
